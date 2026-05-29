@@ -5,17 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portfolio website for Angel Maciel. Skills, projects, experience, and contact info."
+      content="Angel Maciel — Full-stack engineer and data practitioner. Built StockPulse, an AI-powered stock analysis SaaS. Previously at Deloitte supporting IRS-scale systems."
     />
     <meta property="og:title" content="Angel Maciel — Portfolio" />
-    <meta
-      property="og:description"
-      content="Skills • Projects • Contact"
-    />
+    <meta property="og:description" content="Full-stack engineer · SaaS builder · Data practitioner" />
     <meta name="color-scheme" content="light dark" />
     <title>Angel Maciel — Portfolio</title>
     <link rel="stylesheet" href="styles.css" />
-    <style></style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,40 +20,35 @@
         <div class="brand">Angel Maciel</div>
         <nav>
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
-          <a href="faq.html">FAQ</a>
         </nav>
       </div>
     </header>
 
     <main id="main" class="container" tabindex="-1">
+
       <!-- ======= Hero ======= -->
       <section class="hero" aria-label="Intro">
         <div>
-          <span class="tag">Open to opportunities</span>
-          <h1 class="title">
-            Builder of data-driven products and resilient systems.
-          </h1>
+          <span class="tag">Full-stack engineer &middot; Open to opportunities</span>
+          <h1 class="title">Enterprise experience.<br>Startup execution.</h1>
           <p class="subtitle">
-            I design and ship simple, reliable solutions across data analysis
-            and cloud. Focused on outcomes, clarity, and performance.
+            I've monitored systems serving 31M Americans at Deloitte and
+            shipped StockPulse — a live AI-powered stock analysis platform —
+            from zero to production. I work across the full stack: React
+            frontends, serverless APIs, databases, and AI integrations.
           </p>
           <div class="cta-row">
             <a class="btn primary" href="#projects">View Projects</a>
             <a class="btn" href="#contact">Contact Me</a>
-            <!-- Resume PDF -->
-            <a class="btn" href="assets/angel-maciel-resume.pdf" target="_blank"
-              >View Resume</a
-            >
+            <a class="btn" href="assets/angel-maciel-resume.pdf" target="_blank" rel="noopener">View Resume</a>
           </div>
         </div>
-        <aside class="headshot" aria-label="Profile image placeholder">
-          <img
-            src="assets/images/my-king-photo.jpeg"
-            alt="Portrait of Angel Maciel"
-          />
+        <aside class="headshot" aria-label="Profile photo">
+          <img src="assets/images/my-king-photo.jpeg" alt="Portrait of Angel Maciel" />
         </aside>
       </section>
 
@@ -66,16 +57,93 @@
         <h2 class="section-title" id="about-title">About</h2>
         <div class="card">
           <p>
-            I’m <strong>Angel Maciel</strong>, a data and cloud practitioner
-            with experience in SQL, Python, AWS, and production support. I
-            translate business needs into clean data models and reliable
-            pipelines, then validate results with clear checks.
+            I'm <strong>Angel Maciel</strong>, a full-stack engineer and data
+            practitioner based in Atlanta, GA. I spent years at Deloitte
+            building and monitoring enterprise systems for federal clients —
+            then built StockPulse on the side, a full SaaS product with AI
+            features, subscriptions, and real users, shipping every feature
+            from database schema to deployed UI.
           </p>
-          <p class="muted">
-            Keywords: SQL • Python • ETL • Data Profiling • Source-to-Target
-            Mapping (STTM) • Validation • AWS • Monitoring • HTML • CSS •
-            JavaScript • Web Design • CI/CD • Git
+          <p style="margin-top: 12px;">
+            Outside of code: I spend time with my wife Lori and our dog Rose,
+            fish when I can, and stay curious about markets and economics —
+            which is probably how StockPulse happened.
           </p>
+        </div>
+      </section>
+
+      <!-- ======= Experience ======= -->
+      <section id="experience" aria-labelledby="exp-title">
+        <h2 class="section-title" id="exp-title">Experience</h2>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <strong>Deloitte</strong>
+              <span class="muted">Consultant &middot; Jan 2022 – Present &middot; Atlanta, GA</span>
+            </div>
+            <ul>
+              <li>Designed Splunk and AppDynamics dashboards for IRS BOLA and Clean Energy systems, enabling tax filing for <strong>31M Americans</strong> and facilitating <strong>~$50M in payments</strong> by 450k+ unique users.</li>
+              <li>Triaged 200+ production incidents; led root cause analysis and incident management across federal systems.</li>
+              <li>Served as Functional Business Analyst on <strong>CalHEERS</strong> — California's health insurance exchange (Covered CA + DHCS). Led data validation, Change Requests, and integration testing across federal and state systems.</li>
+              <li>Coordinated onshore–offshore delivery teams and delivered executive briefings to stakeholders.</li>
+            </ul>
+            <p class="muted" style="margin-top: 10px;">Stack: SQL, Splunk, AppDynamics, SoapUI, JIRA, Rational Team Concert</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <strong>Amazon</strong>
+              <span class="muted">Fulfillment Associate &middot; Jul 2020 – Nov 2021</span>
+            </div>
+            <ul>
+              <li>High-volume operations, team training, and process quality in a fulfillment center environment.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======= Projects ======= -->
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <div class="grid cards">
+
+          <article class="card featured">
+            <span class="featured-badge">Featured &middot; Live</span>
+            <h3>StockPulse — AI Stock Analysis Platform</h3>
+            <p>
+              Designed, built, and launched a full-stack SaaS product for
+              AI-powered stock analysis and personal finance. Features include
+              a real-time market chatbot, portfolio health scoring,
+              BUY/WATCH/PASS signals, stock comparison, and a daily email
+              newsletter sent at market open and close. Handles user auth,
+              subscription paywalls, and payment processing end-to-end.
+            </p>
+            <p class="muted" style="margin-top: 10px;">
+              Stack: React, Node.js, Supabase, Vercel, Claude API (Anthropic),
+              Financial Modeling Prep API, Resend, Stripe
+            </p>
+            <div class="project-links">
+              <a href="https://stockpulse.one" target="_blank" rel="noopener">Live App ↗</a>
+              <a href="https://www.linkedin.com/company/stockpulse-one" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Algorithmic Trading Bot</h3>
+            <p>
+              Built a trading bot that executes a mean reversion strategy using
+              Alpaca's paper trading API. Implemented data fetching, z-score
+              calculations, and trade execution with configurable thresholds for
+              buy/sell signals. Integrated risk management via stop-loss and
+              take-profit rules.
+            </p>
+            <p class="muted" style="margin-top: 10px;">
+              Stack: Python, Pandas, NumPy, Alpaca API, TA (technical analysis) library
+            </p>
+          </article>
+
         </div>
       </section>
 
@@ -84,141 +152,47 @@
         <h2 class="section-title" id="skills-title">Skills</h2>
         <div class="grid cards">
           <article class="card">
-            <h3>Data</h3>
-            <p>SQL, modeling, profiling, STTM, validation, dashboards.</p>
+            <h3>Frontend</h3>
+            <p>React, JavaScript (ES6+), HTML5, CSS3. Built production UIs with auth flows, real-time data, responsive layouts, and multi-page SaaS apps.</p>
           </article>
           <article class="card">
-            <h3>Engineering</h3>
-            <p>AWS, CI/CD, containers, monitoring, reliability.</p>
+            <h3>Backend & APIs</h3>
+            <p>Node.js, Python, serverless functions (Vercel), REST API design and consumption, Supabase (Postgres + Auth + RLS), Stripe payments.</p>
           </article>
           <article class="card">
-            <h3>Languages & Tools</h3>
-            <p>Python, SQL, HTML, CSS, JavaScript, Splunk, AppDynamics, Git.</p>
+            <h3>Data & Analytics</h3>
+            <p>SQL, ETL, data modeling, profiling, STTM, and validation. Pandas and NumPy for analysis. Splunk and AppDynamics for production monitoring.</p>
           </article>
           <article class="card">
-            <h3>Collaboration</h3>
-            <p>
-              Client-facing requirements, onshore–offshore liaison,
-              documentation.
-            </p>
+            <h3>Cloud & AI</h3>
+            <p>AWS, Vercel, CI/CD, Git. Claude API (Anthropic) for LLM-powered features. Resend for transactional email. Cron jobs and webhook pipelines.</p>
           </article>
         </div>
       </section>
 
-      <!-- ======= Projects ======= -->
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 class="section-title" id="projects-title">Projects</h2>
-        <div class="grid cards">
-          <article class="card">
-            <h3>
-              CalHEERS – California Healthcare Eligibility, Enrollment, and
-              Retention System
-            </h3>
-            <p>
-              Worked as a Functional Business Analyst on the application
-              development team for California’s health insurance exchange system
-              (Covered CA + DHCS). Supported portal enhancements and production
-              fixes through Change Requests (CRs), data validation, and
-              integration testing across federal and state systems.
-            </p>
-            <p class="muted">
-              Stack: SQL, SoapUI, SQL Developer, JIRA, Rational Team Concert
-              (RTC)
-            </p>
-          </article>
-          <article class="card">
-            <h3>IRS Monitoring Dashboards</h3>
-            <p>
-              Designed Splunk and AppDynamics dashboards for executive clients,
-              streamlining application performance monitoring. Monitored
-              application operability, enabling tax filing for 31M Americans and
-              facilitating ~$50M in payments by 450k+ unique users.Triaged 200+
-              incidents for IRS BOLA and Clean Energy systems, leveraging root
-              cause analysis and incident management.
-            </p>
-            <p class="muted">Stack: Splunk, AppDynamics</p>
-          </article>
-          <article class="card">
-            <h3>Trading Bot Dashboard</h3>
-            <p>
-              Build a trading bot that executes a mean reversion strategy using
-              Alpaca's paper trading API. Implemented data fetching, z-score
-              calculations, and trade execution with configurablw thresholds.
-              for buy/sell signals. Integrated risk management via stop-loss and
-              take-profit rules.
-            </p>
-            <p class="muted">
-              Stack: Python, Pandas, NumPy, Alpaca API, TA (technical analysis)
-              library
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ======= Experience ======= 
-      <section id="experience" aria-labelledby="exp-title">
-        <h2 class="section-title" id="exp-title">Experience</h2>
-        <div class="timeline">
-          <div class="item">
-            <h4>Deloitte — Consultant</h4>
-            <div class="muted">Jan 2022 – Present · Atlanta, GA</div>
-            <ul>
-              <li>
-                Supported IRS-scale systems; triaged incidents; validated
-                releases with data checks.
-              </li>
-              <li>Built dashboards and delivered briefings to stakeholders.</li>
-              <li>Coordinated with offshore teams for delivery and QA.</li>
-            </ul>
-          </div>
-          <div class="item">
-            <h4>Amazon — Fulfillment Associate</h4>
-            <div class="muted">Jul 2020 – Nov 2021</div>
-            <ul>
-              <li>High-volume operations, training, and process quality.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      -->
       <!-- ======= Contact ======= -->
       <section id="contact" aria-labelledby="contact-title">
         <h2 class="section-title" id="contact-title">Contact</h2>
         <div class="card">
-          <p>
-            Email:
-            <a href="mailto:angelmaciel23@gmail.com">angelmaciel23@gmail.com</a>
-          </p>
-          <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/angelmaciel/"
-              >linkedin.com/in/angelmaciel</a
-            >
-          </p>
-          <p>
-            GitHub:
-            <a href="https://github.com/maciel23">github.com/maciel23</a>
-          </p>
-          <p>
-            X:
-            <a href="https://x.com/angel_amaciel">x.com/angel_amaciel</a>
-          </p>
-          <p>
-            Instagram:
-            <a href="https://www.instagram.com/angel.amaciel/"
-              >instagram.com/angel.amaciel</a
-            >
-          </p>
+          <p>Open to full-time roles, contract work, and collaborations. Best way to reach me is email.</p>
+          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <p>Email: <a href="mailto:angelmaciel23@gmail.com">angelmaciel23@gmail.com</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/angelmaciel/" target="_blank" rel="noopener">linkedin.com/in/angelmaciel</a></p>
+            <p>GitHub: <a href="https://github.com/maciel23" target="_blank" rel="noopener">github.com/maciel23</a></p>
+            <p>X: <a href="https://x.com/angel_amaciel" target="_blank" rel="noopener">x.com/angel_amaciel</a></p>
+          </div>
         </div>
       </section>
+
     </main>
 
     <footer>
       <div class="container">
-        <p>
-          © <span id="year">2025</span> Angel Maciel · Built with semantic HTML and modern CSS · Hosted on GitHub Pages
-        </p>
+        <p>© <span id="year"></span> Angel Maciel · Built with semantic HTML and modern CSS · Hosted on GitHub Pages</p>
       </div>
     </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>
