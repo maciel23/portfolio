@@ -348,40 +348,39 @@ section[id] {
   border-bottom: none;
 }
 .cert-more {
-  margin-top: 16px;
+  margin-top: 22px;
+  text-align: center;
 }
 .cert-more summary {
-  display: inline-block;
-  padding: 10px 14px;
-  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  min-width: min(100%, 280px);
+  padding: 14px 28px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: color-mix(in oklab, var(--accent) 14%, var(--bg));
   color: var(--text);
   font: inherit;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 .cert-more summary::-webkit-details-marker {
   display: none;
 }
 .cert-more summary::marker {
-  content: "";
+  content: none;
 }
 .cert-more summary:hover {
   transform: translateY(-2px);
-}
-.cert-more .when-open {
-  display: none;
-}
-.cert-more[open] .when-closed {
-  display: none;
-}
-.cert-more[open] .when-open {
-  display: inline;
+  background: color-mix(in oklab, var(--accent) 22%, var(--bg));
 }
 .cert-more .cert-list {
-  margin-top: 8px;
+  margin-top: 18px;
+  text-align: left;
 }
 .cert-more .cert-list li:first-child {
   padding-top: 12px;

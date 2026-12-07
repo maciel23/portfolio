@@ -11,7 +11,7 @@
     <meta property="og:description" content="Software Engineer · Deloitte · StockPulse" />
     <meta name="color-scheme" content="light dark" />
     <title>Angel Maciel — Software Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <script>
       (function () {
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -280,11 +280,8 @@
               <span class="muted">Deloitte &middot; Issued Jun 2025</span>
             </li>
           </ul>
-          <details class="cert-more">
-            <summary>
-              <span class="when-closed">Show all certifications</span>
-              <span class="when-open">Show fewer</span>
-            </summary>
+          <details class="cert-more" id="cert-more">
+            <summary>Show all certifications</summary>
             <ul class="cert-list">
             <li>
               <strong>Industry Proficiency Foundation: Government &amp; Public Services</strong><br>
@@ -378,6 +375,13 @@
     </footer>
     <script>
       document.getElementById('year').textContent = new Date().getFullYear();
+      var certs = document.getElementById('cert-more');
+      if (certs) {
+        var certSummary = certs.querySelector('summary');
+        certs.addEventListener('toggle', function () {
+          certSummary.textContent = certs.open ? 'Show fewer' : 'Show all certifications';
+        });
+      }
     </script>
   </body>
 </html>
