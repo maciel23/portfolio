@@ -347,6 +347,46 @@ section[id] {
   padding-bottom: 0;
   border-bottom: none;
 }
+.cert-more {
+  margin-top: 16px;
+}
+.cert-more summary {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.cert-more summary::-webkit-details-marker {
+  display: none;
+}
+.cert-more summary::marker {
+  content: "";
+}
+.cert-more summary:hover {
+  transform: translateY(-2px);
+}
+.cert-more .when-open {
+  display: none;
+}
+.cert-more[open] .when-closed {
+  display: none;
+}
+.cert-more[open] .when-open {
+  display: inline;
+}
+.cert-more .cert-list {
+  margin-top: 8px;
+}
+.cert-more .cert-list li:first-child {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
 
 /* ======= Featured project ======= */
 .featured-badge {
@@ -426,6 +466,7 @@ footer {
   .nav a:hover,
   .nav a:focus-visible,
   .btn:hover,
+  .cert-more summary:hover,
   .grid.cards .card:hover {
     transform: none;
   }
@@ -446,5 +487,12 @@ footer {
   }
   .card {
     box-shadow: none;
+  }
+  .cert-more summary {
+    display: none !important;
+  }
+  .cert-more .cert-list,
+  .cert-more .cert-list li {
+    display: block !important;
   }
 }
