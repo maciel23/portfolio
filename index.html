@@ -11,7 +11,7 @@
     <meta property="og:description" content="Software Engineer · Deloitte · StockPulse" />
     <meta name="color-scheme" content="light dark" />
     <title>Angel Maciel — Software Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <script>
       (function () {
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -280,9 +280,7 @@
               <span class="muted">Deloitte &middot; Issued Jun 2025</span>
             </li>
           </ul>
-          <details class="cert-more" id="cert-more">
-            <summary>Show all certifications</summary>
-            <ul class="cert-list">
+          <ul class="cert-list cert-extra" id="cert-extra" hidden>
             <li>
               <strong>Industry Proficiency Foundation: Government &amp; Public Services</strong><br>
               <span class="muted">Deloitte &middot; Issued Dec 2024</span>
@@ -348,7 +346,7 @@
               <span class="muted">LinkedIn &middot; Issued Aug 2020</span>
             </li>
             </ul>
-          </details>
+          <button type="button" class="btn cert-toggle" id="cert-toggle" aria-expanded="false" aria-controls="cert-extra">Show all certifications</button>
         </article>
       </section>
 
@@ -375,11 +373,14 @@
     </footer>
     <script>
       document.getElementById('year').textContent = new Date().getFullYear();
-      var certs = document.getElementById('cert-more');
-      if (certs) {
-        var certSummary = certs.querySelector('summary');
-        certs.addEventListener('toggle', function () {
-          certSummary.textContent = certs.open ? 'Show fewer' : 'Show all certifications';
+      var certToggle = document.getElementById('cert-toggle');
+      var certExtra = document.getElementById('cert-extra');
+      if (certToggle && certExtra) {
+        certToggle.addEventListener('click', function () {
+          var open = certToggle.getAttribute('aria-expanded') === 'true';
+          certToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+          certExtra.hidden = open;
+          certToggle.textContent = open ? 'Show all certifications' : 'Show fewer';
         });
       }
     </script>
