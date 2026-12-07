@@ -11,7 +11,37 @@
     <meta property="og:description" content="Software Engineer · Deloitte · StockPulse" />
     <meta name="color-scheme" content="light dark" />
     <title>Angel Maciel — Software Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
+    <script>
+      (function () {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var entry = performance.getEntriesByType("navigation")[0];
+        var reloaded = entry && entry.type === "reload";
+        function withoutSmooth(run) {
+          var root = document.documentElement;
+          var previous = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          run();
+          root.style.scrollBehavior = previous;
+        }
+        if (reloaded) {
+          if (location.hash) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+          withoutSmooth(function () { window.scrollTo(0, 0); });
+          window.addEventListener("load", function () {
+            withoutSmooth(function () { window.scrollTo(0, 0); });
+          });
+          return;
+        }
+        if (!location.hash) return;
+        window.addEventListener("load", function () {
+          var target = document.getElementById(location.hash.slice(1));
+          if (!target) return;
+          withoutSmooth(function () { target.scrollIntoView(); });
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
