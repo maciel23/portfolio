@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How Angel Maciel built County Budget Explorer: a plain-language map of Georgia county spending, the data choices, and why each number opens the official filing."
+    />
+    <meta property="og:title" content="County Budget Explorer — Angel Maciel" />
+    <meta
+      property="og:description"
+      content="Why the project exists, what it shows, and how the Georgia county figures stay tied to the official filing."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>County Budget Explorer — Angel Maciel</title>
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <script>
+      (function () {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        var entry = performance.getEntriesByType("navigation")[0];
+        if (!entry || entry.type !== "reload") return;
+        if (location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+        var root = document.documentElement;
+        var previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = previous;
+        window.addEventListener("load", function () {
+          root.style.scrollBehavior = "auto";
+          window.scrollTo(0, 0);
+          root.style.scrollBehavior = previous;
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <div class="container nav" role="navigation" aria-label="Primary">
+        <div class="brand">Angel Maciel</div>
+        <nav>
+          <a href="index.html#projects">Projects</a>
+          <a href="https://github.com/maciel23/county-budget-explorer" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+      <section aria-labelledby="project-title">
+        <p class="muted" style="margin-bottom: 8px;">Project notes · December 2026</p>
+        <h1 class="title" id="project-title">County Budget Explorer</h1>
+        <p class="subtitle">
+          A plain-language map of how Georgia county governments spend public money.
+          The repo is
+          <a href="https://github.com/maciel23/county-budget-explorer" target="_blank" rel="noopener">maciel23/county-budget-explorer</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="question-title">
+        <h2 class="section-title" id="question-title">The question</h2>
+        <div class="card">
+          <p>
+            I wanted a project that was not another markets app. The useful question
+            was one a Georgia resident already has: when the county collects taxes,
+            where does that money go?
+          </p>
+          <p style="margin-top: 12px;">
+            The filings exist. Counties send a Report of Local Government Finances
+            to the Georgia Department of Community Affairs, and many also publish a
+            budget PDF. Those documents answer “what was filed?” They do not answer
+            “what were the big pieces?” without making the reader learn a chart of
+            accounts. I wanted the second answer, with a path back to the first.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="scope-title">
+        <h2 class="section-title" id="scope-title">What I chose to show</h2>
+        <div class="card">
+          <p>
+            Georgia first, all 159 counties, with the data shaped so another state
+            can sit beside it later. The screen is a map, then one county. Spending
+            is seven groups: public safety, general government, public works, courts,
+            health and welfare, parks and libraries, and housing. Revenue keeps
+            property taxes, sales taxes, selective sales taxes, fees, and money from
+            the state, the federal government, and other local governments separate.
+            The tax total is only the tax lines. Fees and grants are real revenue,
+            and they are not taxes.
+          </p>
+          <p style="margin-top: 12px;">
+            Cities and school districts stay out. They are other governments. A
+            year-to-year chart stays out too. The statewide file has one year,
+            fiscal year 2023, and one bar would look like a trend. When a county
+            left spending blank, the page says so. It does not draw a zero.
+          </p>
+          <p style="margin-top: 12px;">
+            A surplus means reported revenue was higher than reported spending. A
+            deficit means spending was higher. That comparison appears only when
+            both sides were filled in. It is the county government’s own report,
+            not a business profit and not the whole local tax bill.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="data-title">
+        <h2 class="section-title" id="data-title">Where the numbers come from</h2>
+        <div class="card">
+          <p>
+            Fiscal year 2023 is the year the Department of Community Affairs
+            published as one machine-readable layer for every county. A Python
+            script reads that layer, attaches the Census Bureau’s 2023 county
+            population, simplifies the shapes, and writes the JSON the page loads.
+            The home page adds those records up: 139 counties reported about
+            $9.4 billion in spending, about $1,127 per resident in those counties.
+            Twenty counties left spending blank, so they stay out of that total.
+          </p>
+          <p style="margin-top: 12px;">
+            The site does not watch the state portal for a new upload. The figures
+            change when that JSON is rebuilt from a newer extract. The newest
+            compiled year in the app is still 2023. Individual 2024 workbooks are
+            already on the state site, one county at a time, and a later version
+            can read the same section totals from those files.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="source-title">
+        <h2 class="section-title" id="source-title">Checking a figure</h2>
+        <div class="card">
+          <p>
+            Every amount had to be checkable. The first link pointed straight at
+            the county’s Excel workbook, and the browser downloaded it. That proved
+            the source, and it also made someone save a spreadsheet to look at a
+            number the page already showed.
+          </p>
+          <p style="margin-top: 12px;">
+            A click now opens that same workbook in a new tab. The app fetches the
+            file from the Department of Community Affairs and draws each sheet as a
+            table. “Page 1” and “Page 3” are the sheet names inside the filing.
+            Fulton’s property-tax total highlights “Total Section 1A,” which is
+            $737,097,920.60 and matches the rounded $737,097,921 on the page.
+            Public safety highlights “Total Section 5C,” where the page’s amount is
+            the current-operations column plus the capital column on that row.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="next-title">
+        <h2 class="section-title" id="next-title">What is still open</h2>
+        <div class="card">
+          <p>
+            A second year, so the “over time” section can show a real change.
+            Other states, once each one has a source as comparable as Georgia’s
+            report. Some states barely run county government, so the same map
+            would not mean the same thing there. The stack is React, Vite, and
+            Leaflet, with Python preparing the county file.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/maciel23/county-budget-explorer" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="index.html#projects">Back to projects</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© <span id="year"></span> Angel Maciel · Built with semantic HTML and modern CSS · Hosted on GitHub Pages</p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
